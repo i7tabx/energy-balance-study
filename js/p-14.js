@@ -16,9 +16,9 @@
   ];
 
   E.page({
-    id: 's14', group: 'ميد فقط', title: '1.4 الإنثالبي بالـ Cp', scope: mid, prio: 'hot',
+    id: 's14', group: 'الدرس: 1.4 – 1.5', title: '1.4 الإنثالبي بالـ Cp', scope: mid, prio: 'hot',
     render: () => R`
-<h1>1.4 حسابات الإنثالبي بالسعة الحرارية <span class="tag new">جديد للميد</span></h1>
+<h1>1.4 حسابات الإنثالبي بالسعة الحرارية</h1>
 <p class="ltr"><b>1.4 Enthalpy Calculations</b> — book pp. 32–39</p>
 <div class="box midbox"><strong>الفكرة</strong>
 الإنثالبي يتغير لثلاث أسباب: <b>تغير الحرارة</b> (هذا القسم)، <b>تغير الطور</b> (القسم 1.5)، أو الخلط/التفاعلات. جداول البخار تنفع للماي بس — لباقي المواد نحتاج <b>C<sub>p</sub></b>.</div>
@@ -144,9 +144,9 @@ ${E.ex({
   });
 
   E.page({
-    id: 's15', group: 'ميد فقط', title: '1.5 تغير الطور والخلط', scope: mid, prio: 'hot',
+    id: 's15', group: 'الدرس: 1.4 – 1.5', title: '1.5 تغير الطور والخلط', scope: mid, prio: 'hot',
     render: () => R`
-<h1>1.5 الإنثالبي ويا تغير الطور <span class="tag new">جديد للميد</span></h1>
+<h1>1.5 الإنثالبي ويا تغير الطور</h1>
 <p class="ltr"><b>1.5 Enthalpy Calculations with Phase Changes</b> — book pp. 39–49</p>
 
 <h2>1) الحرارة الكامنة (Latent heat)</h2>
@@ -296,7 +296,7 @@ ${E.ex({
 
   // ---------------- midterm past-exam questions (inserted into the exams page)
   E.midExams = () => {
-    const T = (id, title) => { if (!E.examTypes.some(x => x.id === id)) E.examTypes.push({ id, title, scope: mid }); return `<h2 id="t-${id}" data-scope="mid">${title} <span class="tag new">جديد للميد</span></h2>`; };
+    const T = (id, title) => { if (!E.examTypes.some(x => x.id === id)) E.examTypes.push({ id, title, scope: mid }); return `<h2 id="t-${id}" data-scope="mid">${title}</h2>`; };
     return R`
 ${T('hxcp', 'نوع 9: مبادل حراري ويا متعددة حدود Cp')}
 ${E.ex({

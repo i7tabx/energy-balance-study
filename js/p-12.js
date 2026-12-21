@@ -31,7 +31,7 @@
   </svg>`;
 
   E.page({
-    id: 's12', group: 'كوز + ميد', title: '1.2 موازنة الطاقة الميكانيكية', scope: 'quiz', prio: 'hot',
+    id: 's12', group: 'الدرس: 1.1 – 1.3', title: '1.2 موازنة الطاقة الميكانيكية', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>1.2 موازنة الطاقة الميكانيكية (MEB)</h1>
 <p class="ltr"><b>Mechanical Energy Balance</b> — book pp. 25–30</p>
@@ -111,7 +111,7 @@ ${E.ex({
   });
 
   E.page({
-    id: 's13', group: 'كوز + ميد', title: '1.3 معادلة برنولي', scope: 'quiz', prio: 'med',
+    id: 's13', group: 'الدرس: 1.1 – 1.3', title: '1.3 معادلة برنولي', scope: 'quiz', prio: 'med',
     render: () => R`
 <h1>1.3 معادلة برنولي (Bernoulli’s Equation)</h1>
 <p class="ltr">book pp. 30–32</p>
@@ -144,7 +144,7 @@ ${E.ex({
   });
 
   E.page({
-    id: 'siso', group: 'كوز + ميد', title: 'إضافي: الشغل الأيزوثيرمي', scope: 'quiz', prio: 'med',
+    id: 'siso', group: 'الدرس: 1.1 – 1.3', title: 'إضافي: الشغل الأيزوثيرمي', scope: 'quiz', prio: 'med',
     render: () => R`
 <h1>إضافي من الكوزات: الشغل الانعكاسي الأيزوثيرمي لغاز مثالي</h1>
 <div class="box warn"><strong>مو موجود بالكتاب</strong> بس جه بكوز الصباحي/المسائي (سؤال الأوكسجين A و B). نظام مغلق (سلندر وبستن)، الغاز ينضغط ببطء (reversibly) وبدرجة حرارة ثابتة.</div>

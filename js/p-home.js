@@ -3,41 +3,15 @@
   E.page({
     id: 'home', group: 'البداية', title: 'الرئيسية', scope: 'quiz',
     render: () => R`
-<h1>موازنة الطاقة — الفصل الأول</h1>
-<a class="box midbox" href="#/midplan" data-setmode="mid" style="display:block;text-decoration:none;color:inherit"><strong>📌 الميد باجر 2:30 ظهراً — حسب توجيهات الدكتورة</strong>سؤالين: <b>برنولي</b> و <b>C<sub>p</sub></b> + الخلط + أشياء بسيطة من جداول البخار. اضغط هنا للخطة و 15 مسألة جديدة محلولة ←</a>
-<p>دليل دراسة كامل من كتاب د. شيماء البزاز + دفتر الملخص + أسئلة السنين. <b>الشرح عربي</b>، و<b>نص الأسئلة والمعادلات إنكليزي</b> مثل الامتحان بالضبط.</p>
+<section class="arc-hero home-hero" style="--arc:#e0304a;--img:url(${E.img(3)})">
+<div class="arc-in"><span class="arc-k">FINAL MODE</span><h1>موازنة الطاقة — الفاينل<small>Energy Balance · Chapter 1 (to p. 58)</small></h1>
+<p>الفصل الأول كامل بـ <b>3 أركات</b>: كل أرك مهمات مرتبة، وقبل كل موضوع استراتيجية: شنو الهدف، وشلون تعرفه بالسؤال، والخطوات، والفخاخ.</p>
+<div class="row" style="gap:8px"><a class="btn" href="#/arc1" style="text-decoration:none">ابدي ARC I ←</a><a class="btn ghost" href="#/final" style="text-decoration:none">خطة الفاينل</a></div></div></section>
 
-<div class="card">
-  <div class="row" style="align-items:flex-start">
-    <div>
-      <b>اختار امتحانك:</b>
-      <p style="margin:4px 0">بـ <b>وضع الكوز</b> تشوف بس المادة لحد مثال 1.13. بـ <b>وضع الميد</b> تنضاف 1.4 و 1.5 (لحد مثال 1.21) معلّمة <span class="tag new">جديد للميد</span>.</p>
-      <div class="row" style="gap:8px">
-        <button class="btn" data-setmode="quiz">وضع الكوز</button>
-        <button class="btn mid" data-setmode="mid">وضع الميد</button>
-      </div>
-    </div>
-  </div>
-  <div id="homeProgress" style="margin-top:12px"></div>
+<div class="arcs">
+${(E.ARCS || []).map(a => { const pr = E.arcProgress ? E.arcProgress(a.n) : { d: 0, t: 0 }; return `<a class="arccard" href="#/arc${a.n}" style="--arc:${a.color};--img:url(${E.img(a.n)})"><span class="arc-k">ARC ${a.key}</span><b>${a.name}</b><small>${a.sub}</small><span class="arc-bar"><i style="width:${pr.t ? pr.d / pr.t * 100 : 0}%"></i></span><small>${a.missions.length} مهمات · ${pr.d}/${pr.t} أمثلة</small></a>`; }).join('')}
 </div>
-
-<h2>خريطة الامتحان (حسب الأولوية)</h2>
-<p><span class="tag hot">أكيد يجي</span> <span class="tag med">احتمال كبير</span> <span class="tag low">مهم للفهم</span></p>
-<div class="map">
-  <a href="#/s11"><b>1.1 الأنظمة + القانون الأول + KE/PE</b><small>الإشارات، متى الحد = صفر، أمثلة 1.1–1.4</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/s11open"><b>النظام المفتوح + جدول الأجهزة</b><small>Q − Ws = ΔH + ΔKE + ΔPE، مثال 1.5</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/s11steam"><b>جداول البخار + الجودة + الاستيفاء</b><small>حالة البخار، x، مثال 1.6 + أداة الجداول</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/tables"><b>شلون أستعمل جداول البخار</b><small>Table 8 و 9 تفاعلية + استيفاء + تمارين</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/s11dev"><b>توربين، مبادل، كمبريسر</b><small>أمثلة 1.7–1.10 (انعادت بالامتحانات)</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/s12"><b>1.2 موازنة الطاقة الميكانيكية</b><small>المضخة، الكفاءة، hp — أمثلة 1.11، 1.12</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('quiz')}</a>
-  <a href="#/s13"><b>1.3 برنولي</b><small>مثال 1.13 (الجناح)</small><br><span class="tag med">احتمال كبير</span> ${E.tag('quiz')}</a>
-  <a href="#/siso"><b>إضافي: الشغل الأيزوثيرمي</b><small>سؤال الأوكسجين من الكوزات</small><br><span class="tag med">احتمال كبير</span> ${E.tag('quiz')}</a>
-  <a href="#/s14" data-scope="mid"><b>1.4 الإنثالبي بالـ Cp</b><small>Cp ثابت، متعددة حدود، تحويل وحدات Cp — أمثلة 1.14–1.17</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('mid')}</a>
-  <a href="#/s15" data-scope="mid"><b>1.5 تغير الطور والخلط</b><small>المسار الافتراضي، الخلائط، خلط البخار — أمثلة 1.18–1.21</small><br><span class="tag hot">أكيد يجي</span> ${E.tag('mid')}</a>
-  <a href="#/exams"><b>أسئلة السنين محلولة</b><small>مرتبة حسب النوع</small><br><span class="tag hot">ذهب!</span></a>
-  <a href="#/quizbank"><b>بنك الأسئلة (MCQ + فراغات)</b><small>عشوائي مع تصحيح فوري</small><br><span class="tag hot">أكيد يجي</span></a>
-  <a href="#/review"><b>المراجعة النهائية</b><small>ورقة القوانين، الوحدات، الفخاخ</small><br><span class="tag low">ليلة الامتحان</span></a>
-</div>
+<div class="card"><div id="homeProgress"></div></div>
 
 <h2>أي معادلة؟ وأي فرضيات؟ (مخطط القرار)</h2>
 <div class="flow">
@@ -53,7 +27,7 @@
   <div class="opts">
     <div class="opt"><b>نعم → MEB</b><div class="math">\[-\frac{W_s}{\dot m} = \frac{\Delta P}{\rho}+\frac{\Delta\upsilon^2}{2}+g\Delta z+F\]</div>ماكو مضخة وماكو احتكاك؟ → <b>برنولي</b> (Ws = F = 0)</div>
     <div class="opt"><b>لا → المعادلة العامة</b> وطلع h من:
-      <ul><li>جداول البخار (ماي/بخار)</li><li data-scope="mid">\(\Delta h=\int C_p\,dT\) (مواد ثانية) <span class="tag new">ميد</span></li><li data-scope="mid">تغير طور → مسار افتراضي <span class="tag new">ميد</span></li></ul></div>
+      <ul><li>جداول البخار (ماي/بخار)</li><li>\(\Delta h=\int C_p\,dT\) (مواد ثانية)</li><li>تغير طور → مسار افتراضي</li></ul></div>
   </div>
   <div class="q">س3: شنو يصير صفر؟</div>
   <div class="opts">

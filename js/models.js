@@ -443,11 +443,11 @@
       ...E.blanks.filter(q => md === 'mid' || q.scope !== 'mid').map(q => Object.assign({ t: 'blank' }, q))
     ]);
     const best = E.store.get('best_' + md, null);
-    el.innerHTML = `<div class="model"><div class="row"><b class="score"></b><span>${best !== null ? `أعلى نتيجة (${md === 'mid' ? 'ميد' : 'كوز'}): ${best}%` : ''}</span><button class="btn small ghost" data-re>خلط من جديد</button></div><div class="qs"></div></div>`;
+    el.innerHTML = `<div class="model"><div class="row"><b class="score"></b><span>${best !== null ? `أعلى نتيجة (الفاينل): ${best}%` : ''}</span><button class="btn small ghost" data-re>خلط من جديد</button></div><div class="qs"></div></div>`;
     let ok = 0, n = 0;
     const sc = () => { $('.score', el).textContent = `النتيجة: ${ok}/${n} من ${qs.length}`; if (n === qs.length) { const p = Math.round(ok / n * 100); const b = E.store.get('best_' + md, 0); if (p > b) E.store.set('best_' + md, p); } };
     $('.qs', el).innerHTML = qs.map((q, i) => q.t === 'mcq'
-      ? `<div class="qcard" data-i="${i}"><div class="qtext">${i + 1}. ${q.q}</div><small class="qar">${q.src}${q.scope === 'mid' ? ' · <span class="tag new">ميد</span>' : ''}</small><div class="choices">${shuffle(q.c.map((c, j) => [c, j])).map(([c, j]) => `<button class="choice" data-j="${j}">${c}</button>`).join('')}</div><div class="fb"></div></div>`
+      ? `<div class="qcard" data-i="${i}"><div class="qtext">${i + 1}. ${q.q}</div><small class="qar">${q.src}</small><div class="choices">${shuffle(q.c.map((c, j) => [c, j])).map(([c, j]) => `<button class="choice" data-j="${j}">${c}</button>`).join('')}</div><div class="fb"></div></div>`
       : `<div class="qcard" data-i="${i}"><div class="qtext">${i + 1}. ${q.q.replace(/___/g, '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</div><small class="qar">Fill in the blank · ${q.src}</small><div class="blankin">${q.a.map((_, k) => `<input type="text" placeholder="blank ${k + 1}" autocomplete="off" autocapitalize="off">`).join('')}<button class="btn small" data-chk>تحقق</button></div><div class="fb"></div></div>`).join('');
     $$('.qcard', el).forEach(card => {
       const q = qs[+card.dataset.i];

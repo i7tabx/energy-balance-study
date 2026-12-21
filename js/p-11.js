@@ -3,7 +3,7 @@
 
   // ================= 1.1 A — Systems, first law, closed system
   E.page({
-    id: 's11', group: 'كوز + ميد', title: '1.1 الأنظمة والقانون الأول', scope: 'quiz', prio: 'hot',
+    id: 's11', group: 'الدرس: 1.1 – 1.3', title: '1.1 الأنظمة والقانون الأول', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>1.1 الأنظمة والقانون الأول للثرموداينمك</h1>
 <p class="ltr"><b>Energy Balance for Closed and Open Systems</b> — book pp. 4–11</p>
@@ -177,7 +177,7 @@ ${E.ex({
 
   // ================= 1.1 B — Open system
   E.page({
-    id: 's11open', group: 'كوز + ميد', title: '1.1 النظام المفتوح', scope: 'quiz', prio: 'hot',
+    id: 's11open', group: 'الدرس: 1.1 – 1.3', title: '1.1 النظام المفتوح', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>النظام المفتوح (Open System)</h1>
 <p class="ltr"><b>1.1.3 Energy Balance for an Open System</b> — book pp. 13–17</p>
@@ -239,7 +239,7 @@ ${E.ex({
 
   // ================= 1.1 C — Steam tables
   E.page({
-    id: 's11steam', group: 'كوز + ميد', title: '1.1 جداول البخار', scope: 'quiz', prio: 'hot',
+    id: 's11steam', group: 'الدرس: 1.1 – 1.3', title: '1.1 جداول البخار', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>جداول البخار (Steam Tables)</h1>
 <p class="ltr">Haywood, <i>Thermodynamic Tables in SI Units</i> — the table used in the exam. Book pp. 15–18.</p>
@@ -336,7 +336,7 @@ ${E.ex({
 
   // ================= 1.1 D — Turbines, HX, compressors
   E.page({
-    id: 's11dev', group: 'كوز + ميد', title: '1.1 توربين، مبادل، كمبريسر', scope: 'quiz', prio: 'hot',
+    id: 's11dev', group: 'الدرس: 1.1 – 1.3', title: '1.1 توربين، مبادل، كمبريسر', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>التوربين والمبادل الحراري والكمبريسر</h1>
 <p class="ltr">1.1.4 Steam Turbine · 1.1.5 Heaters and Coolers · 1.1.6 Compressors — book pp. 18–25</p>

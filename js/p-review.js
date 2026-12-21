@@ -21,11 +21,11 @@ ${E.m(R`W_{actual} = \frac{W_{ideal}}{\eta}\qquad 1\ \text{hp} = 0.7457\ \text{k
 <p>فرضيات MEB: steady · single inlet/outlet · incompressible</p></div>
 <div class="sheet-sec"><h3>6) أيزوثيرمي (غاز مثالي، مغلق)</h3>
 ${E.m(R`W = nRT\ln\frac{V_2}{V_1} = P_1V_1\ln\frac{P_1}{P_2}\qquad \Delta U = 0 \Rightarrow Q = W`)}</div>
-<div class="sheet-sec" data-scope="mid"><h3>7) السعة الحرارية <span class="tag new">ميد</span></h3>
+<div class="sheet-sec" data-scope="mid"><h3>7) السعة الحرارية</h3>
 ${E.m(R`\Delta U = m\int C_v\,dT\qquad \Delta H = \int_{T_1}^{T_2} C_p\,dT \approx C_p\Delta T`)}
 ${E.m(R`C_p = a + bT + cT^2 + dT^3 \Rightarrow \Delta h = a\Delta T + \tfrac b2(T_2^2-T_1^2) + \tfrac c3(T_2^3-T_1^3) + \tfrac d4(T_2^4-T_1^4)`)}
 <p>انتبه: T بنفس وحدة الجدول (°C أو K) · ideal gas: C<sub>p</sub> = C<sub>v</sub> + R · سوائل/صلب: C<sub>p</sub> ≈ C<sub>v</sub></p></div>
-<div class="sheet-sec" data-scope="mid"><h3>8) تغير الطور والخلائط <span class="tag new">ميد</span></h3>
+<div class="sheet-sec" data-scope="mid"><h3>8) تغير الطور والخلائط</h3>
 ${E.m(R`\Delta h = \int_{T_1}^{T_b}C_{p,l}\,dT + \Delta h_v(T_b) + \int_{T_b}^{T_2}C_{p,v}\,dT`)}
 ${E.m(R`C_{p,mix} = \sum x_i C_{p,i}\qquad \sum \dot m_{in}h_{in} = \sum\dot m_{out}h_{out}\ (\text{adiabatic mixer})`)}</div>
 <div class="sheet-sec"><h3>9) جدول الأجهزة</h3>
@@ -53,7 +53,7 @@ ${E.table(['جهاز', 'يصير صفر', 'يبقى'], [
     id: 'review', group: 'المراجعة', title: 'المراجعة النهائية', scope: 'quiz', prio: 'low',
     render: () => R`
 <h1>المراجعة النهائية</h1>
-<p>كلشي هنا يتفلتر حسب الوضع (كوز/ميد). اطبع ورقة القوانين من الزر الأخضر.</p>
+<p>كل قوانين الفصل الأول (مادة الفاينل). اطبع ورقة القوانين من الزر الأخضر.</p>
 <div class="row"><button class="btn" id="openSheet2">افتح ورقة القوانين للطباعة</button><a class="btn ghost" href="#/quizbank" style="text-align:center;text-decoration:none">روح لبنك الأسئلة</a></div>
 
 <h2>ورقة القوانين</h2>
@@ -79,11 +79,11 @@ ${E.sheetHTML()}
 <li><b>Specific</b> = لكل kg (J/kg أو kJ/kg). <b>Rate</b> = لكل ثانية.</li>
 <li><b>Isothermal ≠ adiabatic</b>. والغاز المثالي: T بالكلفن دائماً.</li>
 <li>صياغة غريبة ("gains heat to the surroundings", "consumes shaft work") → اكتب فرضيتك بالإشارة بوضوح.</li>
-<li data-scope="mid"><b>°C vs K داخل متعددة حدود Cp</b>: استخدم نفس الوحدة اللي بالجدول (عمود Form/T). <span class="tag new">ميد</span></li>
-<li data-scope="mid"><b>التكامل</b>: b/2، c/3، d/4 — ولا تنسى ترفع الأسس (T², T³, T⁴). <span class="tag new">ميد</span></li>
-<li data-scope="mid"><b>تحويل معادلة Cp</b>: عوض T(°F) = T(°R) − 459.67 أو T(°F) = 1.8T(K) − 459.67 داخل المعادلة، وبعدين اضرب كل المعادلة بمعامل وحدة Cp. <span class="tag new">ميد</span></li>
-<li data-scope="mid"><b>الخليط</b>: C<sub>p,mix</sub> = Σ x<sub>i</sub>C<sub>p,i</sub> بالكسور المولية والتدفق بالمول. <span class="tag new">ميد</span></li>
-<li data-scope="mid"><b>تغير الطور</b>: لا تنسى الحرارة الكامنة Δh<sub>v</sub> بالمسار. <span class="tag new">ميد</span></li>
+<li data-scope="mid"><b>°C vs K داخل متعددة حدود Cp</b>: استخدم نفس الوحدة اللي بالجدول (عمود Form/T).</li>
+<li data-scope="mid"><b>التكامل</b>: b/2، c/3، d/4 — ولا تنسى ترفع الأسس (T², T³, T⁴).</li>
+<li data-scope="mid"><b>تحويل معادلة Cp</b>: عوض T(°F) = T(°R) − 459.67 أو T(°F) = 1.8T(K) − 459.67 داخل المعادلة، وبعدين اضرب كل المعادلة بمعامل وحدة Cp.</li>
+<li data-scope="mid"><b>الخليط</b>: C<sub>p,mix</sub> = Σ x<sub>i</sub>C<sub>p,i</sub> بالكسور المولية والتدفق بالمول.</li>
+<li data-scope="mid"><b>تغير الطور</b>: لا تنسى الحرارة الكامنة Δh<sub>v</sub> بالمسار.</li>
 </ol>
 `
   });

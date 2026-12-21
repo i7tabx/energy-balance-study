@@ -59,14 +59,14 @@
   // Render every page once so all examples register for progress counting
   E.pages.forEach(p => { try { p.render(); } catch (e) { console.error('page', p.id, e); } });
 
-  const mode = () => root.dataset.mode || 'quiz';
+  const mode = () => 'mid';
   const visible = () => E.pages.filter(p => mode() === 'mid' || p.scope !== 'mid');
 
   function buildNav() {
     let html = '', grp = '';
     E.pages.forEach(p => {
-      if (p.group !== grp) { grp = p.group; html += `<div class="grp"${p.scope === 'mid' ? ' data-scope="mid"' : ''}>${grp}</div>`; }
-      html += `<a href="#/${p.id}" data-id="${p.id}"${p.scope === 'mid' ? ' data-scope="mid"' : ''}>${p.title}${p.scope === 'mid' ? '<span class="tag new">ميد</span>' : ''}</a>`;
+      if (p.group !== grp) { grp = p.group; html += p.arc ? `<a class="grp arcgrp" href="#/arc${p.arc}" style="--img:url(${E.img(p.arc)})">${grp}</a>` : `<div class="grp">${grp}</div>`; }
+      if (!/^arc\d$/.test(p.id)) html += `<a href="#/${p.id}" data-id="${p.id}">${p.title}</a>`;
     });
     drawer.innerHTML = html + `<div class="grp">التقدم</div><div style="padding:0 10px" id="navProgress"></div>`;
   }
@@ -77,9 +77,9 @@
     const q = ex.filter(e => e.scope === 'quiz'), all = ex;
     const dq = q.filter(e => done[e.id]).length, da = all.filter(e => done[e.id]).length;
     const bar = (lbl, d, t, cls) => `<div class="prog ${cls}"><div class="lbl"><span>${lbl}</span><span>${d}/${t}</span></div><div class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></div></div>`;
-    const bq = E.store.get('best_quiz', null), bm = E.store.get('best_mid', null);
-    return bar('الكوز (لحد 1.13)', dq, q.length, '') + `<div data-scope="mid">${bar('الميد (لحد 1.21)', da, all.length, 'mid')}</div>` +
-      `<small>أعلى نتيجة ببنك الأسئلة: كوز ${bq === null ? '—' : bq + '%'}<span data-scope="mid"> · ميد ${bm === null ? '—' : bm + '%'}</span></small>`;
+    const bm = E.store.get('best_mid', null);
+    return bar('مادة الفاينل (الفصل الأول كامل)', da, all.length, 'mid') +
+      `<small>أعلى نتيجة ببنك الأسئلة: ${bm === null ? '—' : bm + '%'}</small>`;
   }
   function updateProgress() {
     const h = progressHTML();
@@ -97,20 +97,17 @@
   function route() {
     const id = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || 'home';
     let page = E.pages.find(p => p.id === id) || E.pages[0];
-    if (page.scope === 'mid' && mode() !== 'mid') {
-      main.innerHTML = `<div class="box midbox"><strong>هذا القسم للميد فقط</strong>انت هسه بوضع الكوز. <button class="btn mid small" data-setmode="mid">حوّل لوضع الميد</button> أو <a href="#/home">ارجع للرئيسية</a>.</div>`;
-      return;
-    }
     main.innerHTML = page.render();
+    if (E.strategyFor) E.strategyFor(page.id, main);
     const vis = visible(), i = vis.indexOf(page);
     const prev = vis[i - 1], next = vis[i + 1];
     main.insertAdjacentHTML('beforeend', `<nav class="pager">${prev ? `<a href="#/${prev.id}"><small>السابق</small>${prev.title}</a>` : '<span></span>'}${next ? `<a class="next" href="#/${next.id}"><small>التالي</small>${next.title}</a>` : '<span></span>'}</nav>`);
     E.renderMath(main);
     E.bidi(main);
     mountModels(main);
-    $$('#drawer a').forEach(a => a.classList.toggle('active', a.dataset.id === page.id));
+    $$('#drawer a').forEach(a => a.classList.toggle('active', a.dataset.id === page.id || a.getAttribute('href') === '#/' + page.id));
     const map = $('#examTypeMap', main);
-    if (map) map.innerHTML = E.examTypes.map(t => `<a href="#/exams" data-goto="t-${t.id}"${t.scope === 'mid' ? ' data-scope="mid"' : ''}><b>${t.title}</b></a>`).join('') + '<a href="#/exams" data-goto="t-out"><b>خارج المادة</b></a>';
+    if (map) map.innerHTML = E.examTypes.map(t => `<a href="#/exams" data-goto="t-${t.id}"><b>${t.title}</b></a>`).join('') + '';
     updateProgress();
     document.title = page.title + ' | موازنة الطاقة';
     const anchor = sessionStorage.getItem('eb_goto');

@@ -7,9 +7,10 @@
   };
 
   EB.page = p => { EB.pages.push(p); };
+  EB.img = n => new URL('img/arc' + n + '.jpg', document.baseURI).href;
   EB.model = (id, fn) => { EB.models[id] = fn; };
 
-  const tagHTML = s => s === 'mid' ? '<span class="tag new">جديد للميد</span>' : '<span class="tag quiz">كوز + ميد</span>';
+  const tagHTML = s => s === 'mid' ? '<span class="tag new">1.4–1.5</span>' : '<span class="tag quiz">1.1–1.3</span>';
   EB.tag = tagHTML;
 
   // Equation card with the Arabic explanation box

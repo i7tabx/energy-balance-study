@@ -25,12 +25,12 @@
     id: 'exams', group: 'أسئلة السنين', title: 'أسئلة السنين محلولة', scope: 'quiz', prio: 'hot',
     render: () => R`
 <h1>أسئلة السنين — محلولة ومرتبة حسب النوع</h1>
-<p>كل سؤال عليه تاگ <span class="tag quiz">كوز + ميد</span> أو <span class="tag new">جديد للميد</span> حسب آخر قسم يحتاجه. نص السؤال مثل ما انكتب بالورقة بالضبط (بالإنكليزي) حتى تتعود على صيغة الدكتورة.</p>
+<p>كل سؤال عليه تاگ القسم اللي يحتاجه (<span class="tag quiz">1.1–1.3</span> أو <span class="tag new">1.4–1.5</span>). نص السؤال مثل ما انكتب بالورقة بالضبط (بالإنكليزي) حتى تتعود على صيغة الدكتورة.</p>
 <div class="box info"><strong>شنو نتعلم من أسئلة السنين؟</strong>
 <ul>
 <li>الدكتورة تاخذ <b>أمثلة الكتاب نفسها</b> وتغير الأرقام أو الوحدات (°F، km/hr، atm، kcal/h) — مثال 1.7 و 1.10 و 1.12 و 1.19 و 1.21 كلهم انعادوا.</li>
 <li>دائماً أكو <b>فراغات / MCQ</b> من جمل الكتاب حرفياً.</li>
-<li>الميد: سؤال KE/PE صغير + سؤال توربين/كمبريسر + سؤال بخار.</li>
+<li><b>الفاينل:</b> 3–4 مسائل (توربين أو كمبريسر بالجداول، مبادل C<sub>p</sub> + بخار، خلط أو مضخة) + سؤال فراغات/MCQ.</li>
 </ul></div>
 <div class="map" id="examTypeMap"></div>
 
@@ -349,7 +349,7 @@ ${E.ex({
 })}
 
 ${T('hx', 'نوع 6: مبادل حراري بالبخار', 'quiz')}
-<div class="card">بأسئلة السنين المبادل الحراري يجي دائماً ويا <b>Cp</b> (مزيج أسيتون/بنزين أو تبريد دهن) — هذا مادة الميد <span class="tag new">جديد للميد</span>. للكوز راجع <a href="#/s11dev">مثال 1.9</a> (بخار يتكثف) — نفس الفكرة: <b>Q = ṁ(h<sub>out</sub> − h<sub>in</sub>)</b>.</div>
+<div class="card">بأسئلة السنين المبادل الحراري يجي دائماً ويا <b>Cp</b> (مزيج أسيتون/بنزين أو تبريد دهن) — محلولة تحت بنوع المبادل ويا C<sub>p</sub>. وللمبادل بالبخار بس راجع <a href="#/s11dev">مثال 1.9</a> (بخار يتكثف) — نفس الفكرة: <b>Q = ṁ(h<sub>out</sub> − h<sub>in</sub>)</b>.</div>
 
 ${T('units', 'نوع 7: تحويل وحدات — التوصيل الحراري Q = kAΔT/Δx', 'quiz')}
 ${E.ex({
@@ -383,16 +383,8 @@ ${T('theory', 'نوع 8: نظري — رسم الأنظمة، فراغات، MCQ
 
 ${E.midExams ? E.midExams() : ''}
 
-<h2 id="t-out">خارج المادة (ما نحلها)</h2>
-${E.table(['الورقة', 'السؤال', 'ليش خارج'], [
-  ['Final 8/1/2023', 'Q2 MCQ 5, 6 (wet-bulb), 7 (humidity ratio)', 'Psychrometric chart (1.6)'],
-  ['Final 8/1/2023', 'Q2 MCQ 7′, 8, 9 (bioprocesses)', 'Bioprocesses'],
-  ['Final 26/12/2024', 'Q5 blanks 4, 5, 6, 7, 10 (humidity, dew point, specific volume of air, wet-bulb, RH)', 'Psychrometric chart'],
-  ['Final 26/12/2024', 'Q5 blanks 1, 2, 3 (cell death, energy accounting, biological catalysts)', 'Bioprocesses'],
-  ['Final 28/12/2025', 'Q4 blanks 1, 5 (specific volume of air)', 'Psychrometric chart'],
-  ['Final 28/12/2025', 'Q4 blanks 3, 4 (biochemical heat, energy accounting)', 'Bioprocesses']
-])}
-<div class="box warn"><strong>تنبيه صغير</strong> جمل الـ bioprocesses موجودة بالكتاب بالصفحة قبل مثال 1.21 مباشرة. إذا عندك وقت قبل الميد اقراها مرة وحدة بسرعة — قصيرة.</div>
+<h2 id="t-psy">الكلاميات اللي جانت "خارج المادة" — هسه داخلة بالفاينل</h2>
+<div class="box tip"><strong>كلها صارت محلولة</strong> أسئلة <b>الرطوبة (psychrometric)</b> و<b>العمليات الحيوية (bioprocesses)</b> من فاينل 2023 و 2024 و 2025 محلولة بصفحة <a href="#/s16"><b>1.5.3 – 1.6 العمليات الحيوية والرطوبة</b></a>، ومضافة لـ <a href="#/quizbank">بنك الأسئلة</a>.</div>
 `
   });
 })();
