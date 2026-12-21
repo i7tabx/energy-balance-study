@@ -99,6 +99,7 @@
     let page = E.pages.find(p => p.id === id) || E.pages[0];
     main.innerHTML = page.render();
     if (E.strategyFor) E.strategyFor(page.id, main);
+    if (E.onRoute) E.onRoute(page, main);
     const vis = visible(), i = vis.indexOf(page);
     const prev = vis[i - 1], next = vis[i + 1];
     main.insertAdjacentHTML('beforeend', `<nav class="pager">${prev ? `<a href="#/${prev.id}"><small>السابق</small>${prev.title}</a>` : '<span></span>'}${next ? `<a class="next" href="#/${next.id}"><small>التالي</small>${next.title}</a>` : '<span></span>'}</nav>`);

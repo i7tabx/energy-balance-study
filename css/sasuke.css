@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Uchiha theme engine: three arcs (data-arc="1|2|3"), animated eyes, VFX,
+   background particles, sound capsule and focus mode.
+   Applies on top of style.css. Light theme keeps the plain study look.
+   ========================================================================== */
+:root { --mx: 0px; --my: 0px; }
+
+/* ---------- arc palettes (immersive dark) ---------- */
+:root:not([data-theme="light"]) {
+  --bg: #070b18; --card: rgba(12, 17, 34, .9); --fg: #eef2f8; --muted: #a7b1c4; --line: rgba(255,255,255,.12);
+  --accent: #ff4b5c; --accent-2: #38bdf8; --accent-soft: rgba(220, 38, 38, .16);
+  --code: rgba(255,255,255,.07); --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --arc-primary: #dc2626; --arc-accent: #38bdf8; --arc-glow: rgba(220,38,38,.7); --arc-glow2: rgba(56,189,248,.6);
+  color-scheme: dark;
+}
+:root:not([data-theme="light"])[data-arc="2"] {
+  --bg: #08060d; --card: rgba(18, 11, 28, .9);
+  --accent: #c084fc; --accent-2: #ef4444; --accent-soft: rgba(147, 51, 234, .18);
+  --arc-primary: #9333ea; --arc-accent: #ef4444; --arc-glow: rgba(147,51,234,.75); --arc-glow2: rgba(239,68,68,.6);
+}
+:root:not([data-theme="light"])[data-arc="3"] {
+  --bg: #070716; --card: rgba(14, 15, 38, .9);
+  --accent: #b78cff; --accent-2: #93c5fd; --accent-soft: rgba(168, 85, 247, .18);
+  --arc-primary: #a855f7; --arc-accent: #93c5fd; --arc-glow: rgba(168,85,247,.72); --arc-glow2: rgba(147,197,253,.6);
+  --gold: #e9d28a;
+}
+:root:not([data-theme="light"]) body {
+  background: radial-gradient(ellipse 90% 60% at 80% -10%, var(--accent-soft), transparent 60%), var(--bg);
+  background-attachment: fixed; transition: background-color .6s ease;
+}
+:root:not([data-theme="light"]) .topbar { background: rgba(6, 8, 16, .82); backdrop-filter: blur(10px); border-bottom-color: color-mix(in srgb, var(--arc-primary) 35%, transparent); }
+:root:not([data-theme="light"]) #drawer { background: rgba(6, 8, 16, .9); }
+
+/* layering: particles canvas sits behind content */
+#fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.layout { position: relative; z-index: 1; }
+
+/* ---------- textured cards (keeps text contrast >= 4.5:1) ---------- */
+:root:not([data-theme="light"]) :is(.ex, .eq, .strat, .model, .card, .flow) {
+  background-image: linear-gradient(rgba(8, 10, 22, .86), rgba(8, 10, 22, .92)), url(../assets/sasuke/card_bg_dark_texture.jpg);
+  background-size: cover; border-color: rgba(255,255,255,.12);
+}
+:root:not([data-theme="light"]) .eq { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--arc-accent) 40%, transparent); }
+:root:not([data-theme="light"]) .eq > * { position: relative; z-index: 1; }
+
+/* ---------- emblem ---------- */
+.crest { width: 26px; height: 26px; vertical-align: -6px; margin-inline-end: 6px; filter: drop-shadow(0 0 6px rgba(220,38,38,.5)); }
+
+/* ---------- animated eye ---------- */
+.sasuke-eye-stage { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; isolation: isolate;
+  transform: translate3d(calc(var(--mx) * .25), calc(var(--my) * .25), 0); transition: transform .2s ease-out; }
+.sasuke-eye-stage::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, var(--arc-glow, rgba(220,38,38,.7)) 0%, transparent 70%); filter: blur(16px);
+  animation: eyeShadowOrbit 4.2s ease-in-out infinite; }
+.sasuke-eye-stage::after { content: ""; position: absolute; inset: -6%; border-radius: 50%; border: 2px solid var(--arc-primary, #dc2626); opacity: 0; pointer-events: none; }
+.sasuke-eye-stage.eye-activating::after { animation: eyeRipple .75s cubic-bezier(.16,1,.3,1) forwards; }
+.sasuke-eye-img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; will-change: transform, filter; }
+.eye-1 { animation: eyeSpin 16s linear infinite, shadow1 3.2s ease-in-out infinite; }
+.eye-2 { animation: eyeSpinPulse 12s cubic-bezier(.45,.05,.55,.95) infinite, shadow2 2.6s ease-in-out infinite; }
+.eye-3 { animation: eyeSpin 22s linear infinite reverse, shadow3 3.6s ease-in-out infinite; }
+.sasuke-eye-stage.eye-activating .sasuke-eye-img, .sasuke-eye-stage:hover .sasuke-eye-img { animation: eyeBurst .9s cubic-bezier(.22,1,.36,1), shadow1 1.4s ease-in-out infinite; }
+.topeye { width: 34px; height: 34px; margin-inline-start: auto; cursor: pointer; }
+.topeye + .iconbtn { margin-inline-start: 6px; }
+@keyframes eyeSpin { to { transform: rotate(360deg); } }
+@keyframes eyeSpinPulse { 50% { transform: rotate(180deg) scale(1.04); } 100% { transform: rotate(360deg); } }
+@keyframes eyeBurst { 45% { transform: rotate(240deg) scale(1.14); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes eyeRipple { 0% { transform: scale(.9); opacity: .95; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes eyeShadowOrbit { 0%,100% { transform: translate(-6px,-4px) scale(.95); opacity: .55; } 25% { transform: translate(7px,-6px) scale(1.08); opacity: .85; } 50% { transform: translate(6px,7px) scale(1.02); opacity: .7; } 75% { transform: translate(-7px,5px) scale(1.1); opacity: .9; } }
+@keyframes shadow1 { 0%,100% { filter: drop-shadow(-4px 0 10px rgba(220,38,38,.75)) drop-shadow(4px 0 20px rgba(153,27,27,.55)); } 50% { filter: drop-shadow(5px 2px 18px rgba(239,68,68,.95)) drop-shadow(-4px -2px 28px rgba(220,38,38,.75)); } }
+@keyframes shadow2 { 0%,100% { filter: drop-shadow(-5px 3px 14px rgba(220,38,38,.85)) drop-shadow(5px -3px 26px rgba(147,51,234,.7)); } 50% { filter: drop-shadow(6px -4px 22px rgba(239,68,68,1)) drop-shadow(-6px 4px 34px rgba(168,85,247,.9)); } }
+@keyframes shadow3 { 0%,100% { filter: drop-shadow(-4px 4px 14px rgba(168,85,247,.8)) drop-shadow(4px -4px 26px rgba(147,197,253,.55)); } 50% { filter: drop-shadow(5px -5px 24px rgba(192,132,252,.98)) drop-shadow(-5px 5px 36px rgba(96,165,250,.75)); } }
+
+/* ---------- arc hero (cover pages) ---------- */
+.arc-hero.stage { min-height: 300px; perspective: 1000px; transform-style: preserve-3d; }
+.arc-hero .hero-eye { position: absolute; top: 18px; left: 18px; width: clamp(84px, 16vw, 130px); height: clamp(84px, 16vw, 130px); z-index: 2; }
+.arc-hero .arc-panel { position: absolute; left: 18px; bottom: 18px; width: clamp(120px, 26%, 220px); border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,.75);
+  box-shadow: 0 14px 30px rgba(0,0,0,.6), 0 0 24px -6px var(--arc); transform: rotate(-3deg) translateZ(30px); z-index: 2; }
+.arc-hero .arc-panel img { display: block; width: 100%; height: auto; }
+.arc-hero .aura { position: absolute; z-index: 0; pointer-events: none; opacity: .32; height: 120%; top: -10%; left: 8%; animation: susanooBreath 5s ease-in-out infinite; }
+@keyframes susanooBreath { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.03); } }
+@media (max-width: 560px) { .arc-hero .arc-panel { display: none; } }
+
+/* 3D tilt surfaces */
+.tilt { transition: transform .25s ease-out, box-shadow .3s ease; transform-style: preserve-3d; will-change: transform; }
+
+/* ---------- section divider: Kusanagi ---------- */
+.sword-div { height: 40px; margin: 14px 0; background: url(../assets/sasuke/divider_kusanagi_sword.png) center / contain no-repeat; opacity: .9; filter: drop-shadow(0 0 8px var(--arc-glow2, rgba(56,189,248,.5))); }
+:root[data-theme="light"] .sword-div { filter: none; opacity: .7; }
+.pager { border-top: 0; position: relative; padding-top: 30px; }
+.pager::before { content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 26px; background: url(../assets/sasuke/divider_kusanagi_sword.png) center / contain no-repeat; opacity: .8; }
+
+/* ---------- page art (the five portrait pages) ---------- */
+.page-art { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 30%, 240px); gap: 14px; align-items: center; margin: 6px 0 14px; }
+.page-art img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow), 0 0 26px -8px var(--arc-glow, transparent); }
+.page-art blockquote { margin: 0; font-size: 1.05rem; border-inline-start: 4px solid var(--arc-primary, var(--accent)); padding-inline-start: 12px; }
+@media (max-width: 520px) { .page-art { grid-template-columns: 1fr 110px; } }
+
+/* ---------- arc VFX overlays ---------- */
+.amaterasu-edge { position: fixed; left: 0; right: 0; bottom: -8px; height: 120px; z-index: 0; pointer-events: none; display: none;
+  background: url(../assets/sasuke/vfx_arc2_amaterasu_flames.png) bottom center / auto 100% repeat-x; mix-blend-mode: screen; opacity: .42;
+  animation: flameFlicker 3.2s ease-in-out infinite alternate; }
+:root:not([data-theme="light"])[data-arc="2"] .amaterasu-edge { display: block; }
+@keyframes flameFlicker { 0% { transform: translateY(4px) scaleY(.96); opacity: .36; } 100% { transform: translateY(-4px) scaleY(1.05); opacity: .55; } }
+
+/* Susanoo aura behind hard (level 3) strategy boxes in Arc 2 */
+:root:not([data-theme="light"])[data-arc="2"] .strat.hard { position: relative; overflow: hidden; }
+:root:not([data-theme="light"])[data-arc="2"] .strat.hard::before { content: ""; position: absolute; left: -20px; bottom: -30px; width: 200px; height: 260px; z-index: 0; pointer-events: none;
+  background: url(../assets/sasuke/vfx_arc2_susanoo_aura.png) center / contain no-repeat; opacity: .22; animation: susanooBreath 5s ease-in-out infinite; }
+.strat > * { position: relative; z-index: 1; }
+
+/* Arc 3 portal ring behind equation cards */
+:root:not([data-theme="light"])[data-arc="3"] .eq::before { content: ""; position: absolute; width: 260px; height: 260px; left: -80px; top: 50%; margin-top: -130px; z-index: 0; pointer-events: none;
+  background: url(../assets/sasuke/vfx_arc3_dimensional_portal.png) center / contain no-repeat; opacity: .16; animation: eyeSpin 38s linear infinite; }
+
+/* Amenotejikara warp between pages in Arc 3 */
+.amenotejikara-warp { animation: spatialWarp .45s cubic-bezier(.22,1,.36,1); }
+@keyframes spatialWarp { 0% { opacity: .2; transform: scale(.96); filter: blur(6px) hue-rotate(35deg); } 50% { opacity: .85; filter: blur(1px); } 100% { opacity: 1; transform: none; filter: none; } }
+
+/* answer feedback bursts */
+.fx-burst { position: fixed; z-index: 90; pointer-events: none; width: 260px; height: 260px; margin: -130px 0 0 -130px; background-size: contain; background-repeat: no-repeat; background-position: center; animation: burst .7s ease-out forwards; }
+.fx-burst.b1 { background-image: url(../assets/sasuke/vfx_arc1_chidori_lightning.png); }
+.fx-burst.b2 { background-image: url(../assets/sasuke/vfx_arc2_susanoo_aura.png); }
+.fx-burst.b3 { background-image: url(../assets/sasuke/vfx_arc3_dimensional_portal.png); }
+@keyframes burst { 0% { opacity: 0; transform: scale(.5) rotate(-12deg); } 25% { opacity: 1; transform: scale(1.1) rotate(6deg); } 100% { opacity: 0; transform: scale(1.4) rotate(18deg); } }
+.answer-wrong-shake { animation: wrongShake .36s ease-in-out; }
+@keyframes wrongShake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+/* Chidori accent on primary buttons in Arc 1 */
+:root:not([data-theme="light"])[data-arc="1"] .btn:not(.ghost) { box-shadow: 0 0 0 1px rgba(56,189,248,.35), 0 0 18px -4px rgba(56,189,248,.7); }
+
+/* ---------- sound capsule + focus toggle ---------- */
+.capsule { position: fixed; bottom: 18px; right: 18px; z-index: 41; display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+  border-radius: 999px; background: rgba(8, 10, 20, .82); border: 1px solid color-mix(in srgb, var(--arc-primary, #888) 45%, transparent);
+  backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0,0,0,.4); color: #fff; }
+:root[data-theme="light"] .capsule { background: rgba(255,255,255,.92); color: var(--fg); border-color: var(--line); }
+.capsule button { font: inherit; font-size: .85rem; font-weight: 700; border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; background: rgba(255,255,255,.1); color: inherit; }
+:root[data-theme="light"] .capsule button { background: var(--code); }
+.capsule button[aria-pressed="true"] { background: var(--arc-primary, var(--accent)); color: #fff; }
+.capsule input[type="range"] { width: 80px; accent-color: var(--arc-primary, var(--accent)); }
+.capsule button:focus-visible, .capsule input:focus-visible { outline: 2px solid var(--arc-accent, var(--accent)); outline-offset: 2px; }
+@media (max-width: 560px) { .capsule input[type="range"] { display: none; } .capsule { bottom: 70px; } }
+
+/* ---------- focus mode + reduced motion ---------- */
+[data-focus-mode="true"] :is(.sasuke-eye-img, .sasuke-eye-stage::before, .amaterasu-edge, .arc-hero .aura),
+[data-focus-mode="true"] .strat.hard::before, [data-focus-mode="true"] .eq::before { animation: none !important; }
+[data-focus-mode="true"] .amaterasu-edge { opacity: .1 !important; }
+[data-focus-mode="true"] .eq::before, [data-focus-mode="true"] .strat.hard::before { opacity: .05 !important; }
+[data-focus-mode="true"] #fxCanvas { opacity: .15; }
+@media (prefers-reduced-motion: reduce) {
+  .sasuke-eye-img, .sasuke-eye-stage::before, .amaterasu-edge, .arc-hero .aura, .strat.hard::before, .eq::before, .fx-burst, .amenotejikara-warp { animation: none !important; }
+  .tilt { transform: none !important; }
+}
+@media print { #fxCanvas, .amaterasu-edge, .capsule, .topeye { display: none !important; } }

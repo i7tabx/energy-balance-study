@@ -3,7 +3,7 @@
   E.page({
     id: 'home', group: 'البداية', title: 'الرئيسية', scope: 'quiz',
     render: () => R`
-<section class="arc-hero home-hero" style="--arc:#e0304a;--img:url(${E.img(3)})">
+<section class="arc-hero home-hero stage" style="--arc:#e0304a;--img:url(${E.asset(E.HERO[1])})">${E.eyeHTML(1, 'hero-eye')}<figure class="arc-panel"><img src="${E.img(3)}" alt=""></figure>
 <div class="arc-in"><span class="arc-k">FINAL MODE</span><h1>موازنة الطاقة — الفاينل<small>Energy Balance · Chapter 1 (to p. 58)</small></h1>
 <p>الفصل الأول كامل بـ <b>3 أركات</b>: كل أرك مهمات مرتبة، وقبل كل موضوع استراتيجية: شنو الهدف، وشلون تعرفه بالسؤال، والخطوات، والفخاخ.</p>
 <div class="row" style="gap:8px"><a class="btn" href="#/arc1" style="text-decoration:none">ابدي ARC I ←</a><a class="btn ghost" href="#/final" style="text-decoration:none">خطة الفاينل</a></div></div></section>

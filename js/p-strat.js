@@ -98,7 +98,7 @@ ${s.traps !== '—' ? `<dt>⚠️ الفخاخ</dt><dd>${ltr(s.traps)}</dd>` : '
           const full = ids.length && dn === ids.length;
           return `<li class="mission${full ? ' done' : ''}"><a href="#/${m[0]}"><span class="mn">${String(i + 1).padStart(2, '0')}</span><span class="mt"><b>${m[1]}</b><small>${p ? p.title : ''}</small></span><span class="mm">${L(m[3])}<small>⏱ ${m[2]} د${ids.length ? ` · ${dn}/${ids.length} أمثلة` : ''}</small></span></a></li>`;
         }).join('');
-        return R`<section class="arc-hero" style="--arc:${a.color};--img:url(${E.img(a.n)})">
+        return R`<section class="arc-hero stage" style="--arc:${a.color};--img:url(${E.asset(E.HERO[a.n])})">${a.n === 2 ? `<img class="aura" src="${E.asset('vfx_arc2_susanoo_aura.png')}" alt="">` : ''}${E.eyeHTML(a.n, 'hero-eye')}<figure class="arc-panel"><img src="${E.img(a.n)}" alt=""></figure>
 <div class="arc-in"><span class="arc-k">ARC ${a.key}</span><h1>${a.name}<small>${a.en}</small></h1><p>${a.sub}</p>
 <div class="arc-bar"><i style="width:${pr.t ? pr.d / pr.t * 100 : 0}%"></i></div><small>${pr.d}/${pr.t} مثال · حوالي ${Math.round(total / 60 * 10) / 10} ساعة</small></div></section>
 <p class="arc-line">${a.line}</p>
