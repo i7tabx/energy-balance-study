@@ -74,7 +74,7 @@ ${E.ex({
   answer: R`\[RH = 59\%,\qquad H = 0.0087\ \text{kg water/kg dry air}\]`
 })}
 
-<h2>1.7 Summary — خطوات حل أي موازنة طاقة (الكتاب ص 58)</h2>
+<h2 id="t-sum17">1.7 Summary — خطوات حل أي موازنة طاقة (الكتاب ص 58)</h2>
 <p>هاي آخر صفحة بالمادة. القانون للنظام المغلق: <span class="ltr">\(Q - W = \Delta U + \Delta KE + \Delta PE\)</span>. والخطوات التسع ممكن تجي سؤال كلامي ("list the procedure…")، وهي نفسها الهيكل اللي تمشي عليه بكل مسألة:</p>
 <ol class="en" dir="ltr">
 <li>Draw and completely label a <b>process flowchart</b>.</li>
@@ -173,7 +173,7 @@ ${E.ex({
   trap: 'C<sub>p</sub> بالمول، والتدفق بالـ kg: حول بالوزن الجزيئي 32.04. والبخار يطلع <b>سائل مشبع</b> ← h<sub>f</sub> مو h<sub>g</sub>.'
 })}
 
-<h2>أجوبة كلاميات الفاينلات (من هالقسم)</h2>
+<h2 id="t-ans">أجوبة كلاميات الفاينلات (من هالقسم)</h2>
 ${E.table(['الامتحان', 'السؤال', 'الجواب'], [
   ['Final 2023 MCQ 5', 'Wet-bulb temperature is determined by', '<b>b</b>: wet sock evaporating into a rapid stream (و a هو التعريف النظري، الاثنين بالكتاب)'],
   ['Final 2023 MCQ 6', 'Wet-bulb = dry-bulb when', '<b>a</b>: air saturated with water (نفس معنى c: 100% RH)'],

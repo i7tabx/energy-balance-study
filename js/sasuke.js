@@ -101,7 +101,7 @@
     if (fb.classList.contains('ok')) { burst(); sfx('ok'); }
     else if (fb.classList.contains('no')) { const card = fb.closest('.qcard, .model, .ex') || fb; card.classList.remove('answer-wrong-shake'); void card.offsetWidth; card.classList.add('answer-wrong-shake'); sfx('no'); }
   })));
-  document.addEventListener('change', e => { if (e.target.matches('[data-done]') && e.target.checked) { burst(); sfx('ok'); } });
+  document.addEventListener('change', e => { if (e.target.matches('[data-done], [data-p3]') && e.target.checked) { burst(); sfx('ok'); } });
 
   // ---------- particles (Canvas 2D, capped DPR, pauses when hidden or in focus mode) ----------
   const particles = (() => {
